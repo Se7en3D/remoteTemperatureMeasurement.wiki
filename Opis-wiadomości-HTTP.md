@@ -53,16 +53,17 @@ Opis poszczególnych nagłówków:
 | Authorization | Dane uwierzytelniające | Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ== |
 | Expect | Oczekiwania, które muszą być spełnione przez serwer aby pomyślnie obsłużyć żadanie | Expect: 100-continue |
 | From | Adres e-mail użytkownika składającego żądanie  | From: user@example.com |
-| Host |  |  |
-| If-Match |  |  |
-| If-Modified-Since |  |  |
-| If-None-Match |  |  |
-| If-Range |  |  |
-| If-Unmodified-Since |  |  |
-| Max-Forwards |  |  |
-| Proxy-Authorization |  |  |
-| Range |  |  |
-| Referer |  |  |
-| TE |  |  |
-| User-Agent| |  |
+| Host | Nazwa/Adres klienta(w przypadku klienta); Nazwa/Adres oraz port TCP na którym nasłuchuje serwer. Nagłówek obowiązkowy od HTTP/1.1. Jeśli żądanie jest generowane w HTTP/2, nagłówek nie musi być używany  |  Host: en.wikipedia.org:8080 ;
+Host: 172.16.3.20 |
+| If-Match | Serwer wykona żądaną operacje tylko wtedy gdy przesłana encja jest identyczna z wartością na serwerze. Używana głównie dla PUT.  | If-Match: "737060cd8c284d8af7ad3082f209582d" |
+| If-Modified-Since | Pozwala na zwrócenie wartości 304 gdy zawartość nie została zmieniona | If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT |
+| If-None-Match | Nagłówek If-None-Match HTTP sprawia, że żądanie jest warunkowe. Dla metod GET i HEAD serwer zwróci żądany zasób ze statusem 200 tylko wtedy, gdy nie będzie on miał ETagu odpowiadającego podanym wartościom. Dla pozostałych metod, żądanie zostanie przetworzone tylko wtedy, gdy ETag ewentualnie istniejącego zasobu nie będzie pasował do żadnej z podanych wartości. | If-None-Match: "737060cd8c284d8af7ad3082f209582d" |
+| If-Range | Jeśli obiekt jest niezmieniony, serwer przesyła cześć/części których brakuje klientowi. W przeciwnym razie prześlij mi cały nowy obiekt | If-Range: "737060cd8c284d8af7ad3082f209582d" |
+| If-Unmodified-Since | Wyślij odpowiedź tylko wtedy, gdy obiekt nie został zmodyfikowany od określonego czasu | If-Unmodified-Since: Sat, 29 Oct 1994 19:43:31 GMT |
+| Max-Forwards | Ograniczenie liczby razy, jakie wiadomość może być przekazywana przez proxy lub bramky  | Max-Forwards: 10 |
+| Proxy-Authorization | Dane uwierzytelniające do połączenia z proxy. | Proxy-Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ== |
+| Range | Żądanie tylko części obiektu. Bajty są numerowane od 0 | Range: bytes=500-999 |
+| Referer | Jest to adres poprzedniej strony internetowej, z której nastąpiło przejście do aktualnie żądanej strony. (Słowo "referrer" było błędnie pisane w RFC, jak również w większości implementacji, do tego stopnia, że stało się standardowym użyciem i jest uważane za poprawną terminologię) | Referer: http://en.wikipedia.org/wiki/Main_Page |
+| TE | Kodowania transferu, które agent użytkownika jest skłonny zaakceptować: można użyć tych samych wartości, co dla pola nagłówka odpowiedzi Transfer-Encoding, plus wartość "trailers" (związana z metodą transferu "chunked"), aby powiadomić serwer, że spodziewa się otrzymać dodatkowe pola w trailerze po ostatnim, zerowym rozmiarze | TE: trailers, [deflate](https://en.wikipedia.org/wiki/Deflate) |
+| User-Agent| Ciąg znaków agenta użytkownika. | User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:12.0) Gecko/20100101 Firefox/12.0 |
 

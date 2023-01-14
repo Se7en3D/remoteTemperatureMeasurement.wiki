@@ -212,8 +212,8 @@ Connection: Closed
 </html>
 ```
 
-#Przykładowe zapytania oraz odpowiedzi 
-##Metoda GET
+# Przykładowe zapytania oraz odpowiedzi 
+## Metoda GET
 Zapytanie:
 ```HTTP
 GET /hello.htm HTTP/1.1
@@ -242,7 +242,7 @@ Connection: Closed
 </body>
 </html>
 ```
-##Metoda HEAD
+## Metoda HEAD
 Zapytanie:
 ```HTTP
 HEAD /hello.htm HTTP/1.1
@@ -253,7 +253,7 @@ Accept-Encoding: gzip, deflate
 Connection: Keep-Alive
 ```
 
-Odpowiedź
+Odpowiedź:
 ```HTTP
 HTTP/1.1 200 OK
 Date: Mon, 27 Jul 2009 12:28:53 GMT
@@ -267,7 +267,7 @@ Content-Type: text/html
 Connection: Closed
 ```
 
-##Metoda POST
+## Metoda POST
 Zapytanie:
 ```HTTP
 POST /cgi-bin/process.cgi HTTP/1.1
@@ -283,7 +283,7 @@ Connection: Keep-Alive
 <string xmlns="http://clearforest.com/">string</string>
 ```
 
-Odpowiedź
+Odpowiedź:
 ```HTTP
 HTTP/1.1 200 OK
 Date: Mon, 27 Jul 2009 12:28:53 GMT
@@ -303,7 +303,7 @@ Connection: Closed
 </html>
 ```
 
-##Metoda PUT
+## Metoda PUT
 Zapytanie:
 ```HTTP
 PUT /hello.htm HTTP/1.1
@@ -320,7 +320,7 @@ Content-Length: 182
 </body>
 </html>
 ```
-Odpowiedź
+Odpowiedź:
 ```HTTP
 HTTP/1.1 201 Created
 Date: Mon, 27 Jul 2009 12:28:53 GMT
@@ -336,7 +336,7 @@ Connection: Closed
 </html>
 ```
 
-##Metoda DELETE
+## Metoda DELETE
 Zapytanie:
 ```HTTP
 DELETE /hello.htm HTTP/1.1
@@ -346,7 +346,7 @@ Accept-Language: en-us
 Connection: Keep-Alive
 ```
 
-Odpowiedź
+Odpowiedź:
 ```HTTP
 HTTP/1.1 200 OK
 Date: Mon, 27 Jul 2009 12:28:53 GMT
@@ -363,28 +363,28 @@ Connection: Closed
 ```
 
 
-##Metoda CONNECT
+## Metoda CONNECT
 Zapytanie:
 ```HTTP
 CONNECT www.tutorialspoint.com HTTP/1.1
 User-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT)
 ```
 
-Odpowiedź
+Odpowiedź:
 ```HTTP
 HTTP/1.1 200 Connection established
 Date: Mon, 27 Jul 2009 12:28:53 GMT
 Server: Apache/2.2.14 (Win32)
 ```
 
-##Metoda OPTIONS
+## Metoda OPTIONS
 Zapytanie:
 ```HTTP
 OPTIONS * HTTP/1.1
 User-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT)
 ```
 
-Odpowiedź
+Odpowiedź:
 ```HTTP
 HTTP/1.1 200 OK
 Date: Mon, 27 Jul 2009 12:28:53 GMT
@@ -393,7 +393,7 @@ Allow: GET,HEAD,POST,OPTIONS,TRACE
 Content-Type: httpd/unix-directory
 ```
 
-##Metoda TRACE
+## Metoda TRACE
 Zapytanie:
 ```HTTP
 TRACE / HTTP/1.1
@@ -401,7 +401,7 @@ Host: www.tutorialspoint.com
 User-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT)
 ```
 
-Odpowiedź
+Odpowiedź:
 ```HTTP
 HTTP/1.1 200 OK
 Date: Mon, 27 Jul 2009 12:28:53 GMT

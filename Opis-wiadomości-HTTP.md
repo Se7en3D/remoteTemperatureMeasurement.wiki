@@ -149,3 +149,61 @@ Opis poszczególnych nagłówków:
 | Vary | Mówi dalszym proxy, jak dopasować przyszłe nagłówki żądania, aby zdecydować, czy zbuforowana odpowiedź może być użyta zamiast żądania nowej z serwera początkowego. | Vary: * ; Vary: Accept-Language |
 | WWW-Authenticate | Zawiera typ autoryzacji którą obsługuje serwer  | WWW-Authenticate: Basic |
 | Set-Cookie | Ustawienie ciasteczek | Set-Cookie: UserID=JohnDoe; Max-Age=3600; Version=1 |
+
+Przykładowe odpowiedzi:
+``HTTP
+HTTP/1.1 200 OK
+Date: Mon, 27 Jul 2009 12:28:53 GMT
+Server: Apache/2.2.14 (Win32)
+Last-Modified: Wed, 22 Jul 2009 19:15:56 GMT
+Content-Length: 88
+Content-Type: text/html
+Connection: Closed
+
+<html>
+<body>
+<h1>Hello, World!</h1>
+</body>
+</html>
+``
+
+``HTTP
+HTTP/1.1 404 Not Found
+Date: Sun, 18 Oct 2012 10:36:20 GMT
+Server: Apache/2.2.14 (Win32)
+Content-Length: 230
+Connection: Closed
+Content-Type: text/html; charset=iso-8859-1
+
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html>
+<head>
+   <title>404 Not Found</title>
+</head>
+<body>
+   <h1>Not Found</h1>
+   <p>The requested URL /t.html was not found on this server.</p>
+</body>
+</html>
+``
+
+``HTTP
+HTTP/1.1 400 Bad Request
+Date: Sun, 18 Oct 2012 10:36:20 GMT
+Server: Apache/2.2.14 (Win32)
+Content-Length: 230
+Content-Type: text/html; charset=iso-8859-1
+Connection: Closed
+
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html>
+<head>
+   <title>400 Bad Request</title>
+</head>
+<body>
+   <h1>Bad Request</h1>
+   <p>Your browser sent a request that this server could not understand.</p>
+   <p>The request line contained invalid characters following the protocol string.</p>
+</body>
+</html>
+``

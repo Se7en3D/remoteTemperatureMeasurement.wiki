@@ -70,3 +70,38 @@ Opis poszczególnych nagłówków:
 | TE | Kodowania transferu, które agent użytkownika jest skłonny zaakceptować: można użyć tych samych wartości, co dla pola nagłówka odpowiedzi Transfer-Encoding, plus wartość "trailers" (związana z metodą transferu "chunked"), aby powiadomić serwer, że spodziewa się otrzymać dodatkowe pola w trailerze po ostatnim, zerowym rozmiarze | TE: trailers, [deflate](https://en.wikipedia.org/wiki/Deflate) |
 | User-Agent| Ciąg znaków agenta użytkownika. | User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:12.0) Gecko/20100101 Firefox/12.0 |
 
+Przykład zapytań:
+```HTTP
+GET /hello.htm HTTP/1.1
+User-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT)
+Host: www.tutorialspoint.com
+Accept-Language: en-us
+Accept-Encoding: gzip, deflate
+Connection: Keep-Alive
+```
+
+```HTTP
+POST /cgi-bin/process.cgi HTTP/1.1
+User-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT)
+Host: www.tutorialspoint.com
+Content-Type: application/x-www-form-urlencoded
+Content-Length: length
+Accept-Language: en-us
+Accept-Encoding: gzip, deflate
+Connection: Keep-Alive
+
+licenseID=string&content=string&/paramsXML=string
+```
+```HTTP
+POST /cgi-bin/process.cgi HTTP/1.1
+User-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT)
+Host: www.tutorialspoint.com
+Content-Type: text/xml; charset=utf-8
+Content-Length: length
+Accept-Language: en-us
+Accept-Encoding: gzip, deflate
+Connection: Keep-Alive
+
+<?xml version="1.0" encoding="utf-8"?>
+<string xmlns="http://clearforest.com/">string</string>
+```

@@ -8,8 +8,9 @@ Struktura wiadomości jest następująca
 3. Wiersz zawierający jedynie pola \r\n
 4. Opcjonalnie treść komunikatu
 
-## Struktura lini startowej
+## Linia startowa
 
+Struktura:
 | Metoda  | Ścieżka | Wersja protokołu |
 | ------------- | ------------- | ------------- |
 | GET  | /  | HTTP/1.0  |
@@ -26,7 +27,7 @@ Przykładowe linie startowe:
 * GET http://www.w3.org/pub/WWW/TheProject.html HTTP/1.1
 * GET /pub/WWW/TheProject.html HTTP/1.1
 
-Opis poszczególnych metod 
+Opis poszczególnych metod:
 | Metoda  | Opis |
 | ------------- | ------------- |
 | GET  | Metoda GET służy do pobierania informacji z danego serwera za pomocą podanego URI. Żądania wykorzystujące metodę GET powinny jedynie pobierać dane i nie powinny mieć żadnego innego wpływu na te dane |
@@ -36,3 +37,32 @@ Opis poszczególnych metod
 | PUT  | Zastępuje wszystkie aktualne reprezentacje zasobu docelowego przesłaną zawartością |
 | CONNECTION  | Usuwa wszystkie aktualne reprezentacje zasobu docelowego podanego przez URI |
 | TRACE | Wykonuje test pętli zwrotnej wiadomości wraz ze ścieżką do zasobu docelowego |
+
+## Nagłówek
+Struktura bagłówka:
+| Nazwa nagłówka | Separator | Wartośc   |
+| ------------- | ------------- | ------------- |
+| Accept-Charset | :  | utf-8 |
+
+Opis poszczególnych nagłówków: 
+| Nazwa nagłówka | Opis | Przykład   |
+| ------------- | ------------- | ------------- |
+| Accept-Charset | Zestaw znaków które są akceptowalne | Accept-Charset: utf-8 |
+| Accept-Encoding | Lista dopuszczalnych kodowań | Accept-Encoding: gzip, deflate |
+| Accept-Language | Lista dopuszczalnych jezyków | Accept-Language: en-US |
+| Authorization | Dane uwierzytelniające | Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ== |
+| Expect | Oczekiwania, które muszą być spełnione przez serwer aby pomyślnie obsłużyć żadanie | Expect: 100-continue |
+| From | Adres e-mail użytkownika składającego żądanie  | From: user@example.com |
+| Host |  |  |
+| If-Match |  |  |
+| If-Modified-Since |  |  |
+| If-None-Match |  |  |
+| If-Range |  |  |
+| If-Unmodified-Since |  |  |
+| Max-Forwards |  |  |
+| Proxy-Authorization |  |  |
+| Range |  |  |
+| Referer |  |  |
+| TE |  |  |
+| User-Agent| |  |
+

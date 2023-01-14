@@ -4,8 +4,10 @@ Spis treści
   * [Linia startowa](#Linia-startowa)
   * [Nagłówek](#Nagłówek)
 * [Odpowiedź](#Odpowiedź)
-  * [Nagłówek odpowiedzi](#Nagłówek-odpowiedzi)
   * [Linia statusu](#Linia-statusu)
+  * [Nagłówek odpowiedzi](#Nagłówek-odpowiedzi)
+* [Przykładowe zapytania oraz odpowiedzi](#Przykładowe-zapytania-oraz-odpowiedzi)
+
 
 # Zapytanie
 
@@ -208,4 +210,207 @@ Connection: Closed
    <p>The request line contained invalid characters following the protocol string.</p>
 </body>
 </html>
+```
+
+#Przykładowe zapytania oraz odpowiedzi 
+##Metoda GET
+Zapytanie:
+```HTTP
+GET /hello.htm HTTP/1.1
+User-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT)
+Host: www.tutorialspoint.com
+Accept-Language: en-us
+Accept-Encoding: gzip, deflate
+Connection: Keep-Alive
+```
+Odpowiedź:
+```HTTP
+HTTP/1.1 200 OK
+Date: Mon, 27 Jul 2009 12:28:53 GMT
+Server: Apache/2.2.14 (Win32)
+Last-Modified: Wed, 22 Jul 2009 19:15:56 GMT
+ETag: "34aa387-d-1568eb00"
+Vary: Authorization,Accept
+Accept-Ranges: bytes
+Content-Length: 88
+Content-Type: text/html
+Connection: Closed
+
+<html>
+<body>
+<h1>Hello, World!</h1>
+</body>
+</html>
+```
+##Metoda HEAD
+Zapytanie:
+```HTTP
+HEAD /hello.htm HTTP/1.1
+User-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT)
+Host: www.tutorialspoint.com
+Accept-Language: en-us
+Accept-Encoding: gzip, deflate
+Connection: Keep-Alive
+```
+
+Odpowiedź
+```HTTP
+HTTP/1.1 200 OK
+Date: Mon, 27 Jul 2009 12:28:53 GMT
+Server: Apache/2.2.14 (Win32)
+Last-Modified: Wed, 22 Jul 2009 19:15:56 GMT
+ETag: "34aa387-d-1568eb00"
+Vary: Authorization,Accept
+Accept-Ranges: bytes
+Content-Length: 88
+Content-Type: text/html
+Connection: Closed
+```
+
+##Metoda POST
+Zapytanie:
+```HTTP
+POST /cgi-bin/process.cgi HTTP/1.1
+User-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT)
+Host: www.tutorialspoint.com
+Content-Type: text/xml; charset=utf-8
+Content-Length: 88
+Accept-Language: en-us
+Accept-Encoding: gzip, deflate
+Connection: Keep-Alive
+
+<?xml version="1.0" encoding="utf-8"?>
+<string xmlns="http://clearforest.com/">string</string>
+```
+
+Odpowiedź
+```HTTP
+HTTP/1.1 200 OK
+Date: Mon, 27 Jul 2009 12:28:53 GMT
+Server: Apache/2.2.14 (Win32)
+Last-Modified: Wed, 22 Jul 2009 19:15:56 GMT
+ETag: "34aa387-d-1568eb00"
+Vary: Authorization,Accept
+Accept-Ranges: bytes
+Content-Length: 88
+Content-Type: text/html
+Connection: Closed
+
+<html>
+<body>
+<h1>Request Processed Successfully</h1>
+</body>
+</html>
+```
+
+##Metoda PUT
+Zapytanie:
+```HTTP
+PUT /hello.htm HTTP/1.1
+User-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT)
+Host: www.tutorialspoint.com
+Accept-Language: en-us
+Connection: Keep-Alive
+Content-type: text/html
+Content-Length: 182
+
+<html>
+<body>
+<h1>Hello, World!</h1>
+</body>
+</html>
+```
+Odpowiedź
+```HTTP
+HTTP/1.1 201 Created
+Date: Mon, 27 Jul 2009 12:28:53 GMT
+Server: Apache/2.2.14 (Win32)
+Content-type: text/html
+Content-length: 30
+Connection: Closed
+
+<html>
+<body>
+<h1>The file was created.</h1>
+</body>
+</html>
+```
+
+##Metoda DELETE
+Zapytanie:
+```HTTP
+DELETE /hello.htm HTTP/1.1
+User-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT)
+Host: www.tutorialspoint.com
+Accept-Language: en-us
+Connection: Keep-Alive
+```
+
+Odpowiedź
+```HTTP
+HTTP/1.1 200 OK
+Date: Mon, 27 Jul 2009 12:28:53 GMT
+Server: Apache/2.2.14 (Win32)
+Content-type: text/html
+Content-length: 30
+Connection: Closed
+
+<html>
+<body>
+<h1>URL deleted.</h1>
+</body>
+</html>
+```
+
+
+##Metoda CONNECT
+Zapytanie:
+```HTTP
+CONNECT www.tutorialspoint.com HTTP/1.1
+User-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT)
+```
+
+Odpowiedź
+```HTTP
+HTTP/1.1 200 Connection established
+Date: Mon, 27 Jul 2009 12:28:53 GMT
+Server: Apache/2.2.14 (Win32)
+```
+
+##Metoda OPTIONS
+Zapytanie:
+```HTTP
+OPTIONS * HTTP/1.1
+User-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT)
+```
+
+Odpowiedź
+```HTTP
+HTTP/1.1 200 OK
+Date: Mon, 27 Jul 2009 12:28:53 GMT
+Server: Apache/2.2.14 (Win32)
+Allow: GET,HEAD,POST,OPTIONS,TRACE
+Content-Type: httpd/unix-directory
+```
+
+##Metoda TRACE
+Zapytanie:
+```HTTP
+TRACE / HTTP/1.1
+Host: www.tutorialspoint.com
+User-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT)
+```
+
+Odpowiedź
+```HTTP
+HTTP/1.1 200 OK
+Date: Mon, 27 Jul 2009 12:28:53 GMT
+Server: Apache/2.2.14 (Win32)
+Connection: close
+Content-Type: message/http
+Content-Length: 39
+
+TRACE / HTTP/1.1
+Host: www.tutorialspoint.com
+User-Agent: Mozilla/4.0 (compatible; MSIE5.01; Windows NT)
 ```

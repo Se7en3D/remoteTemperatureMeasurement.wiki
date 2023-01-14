@@ -107,10 +107,17 @@ Connection: Keep-Alive
 <string xmlns="http://clearforest.com/">string</string>
 ```
 
-## Odpowiedź
+# Odpowiedź
 
 Struktura odpowiedzi jest następująca
 1. Linia status
 2. 0 lub więcej pól nagłówka (Na końcu każdego nagłówka znajduje się \r\n).
 3. Wiersz zawierający jedynie pola \r\n
 4. Opcjonalnie treść komunikatu
+
+## Linia statusu
+
+Struktura:
+| Wersja HTTP | = | Kod statusu | Opis kodu |
+| ------------- | ------------- | ------------- | ------------- |
+| HTTP/1.1 | = | 400  | Bad Request  |

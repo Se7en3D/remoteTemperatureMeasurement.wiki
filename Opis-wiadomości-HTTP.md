@@ -70,6 +70,7 @@ Opis poszczególnych nagłówków:
 | Referer | Jest to adres poprzedniej strony internetowej, z której nastąpiło przejście do aktualnie żądanej strony. (Słowo "referrer" było błędnie pisane w RFC, jak również w większości implementacji, do tego stopnia, że stało się standardowym użyciem i jest uważane za poprawną terminologię) | Referer: http://en.wikipedia.org/wiki/Main_Page |
 | TE | Kodowania transferu, które agent użytkownika jest skłonny zaakceptować: można użyć tych samych wartości, co dla pola nagłówka odpowiedzi Transfer-Encoding, plus wartość "trailers" (związana z metodą transferu "chunked"), aby powiadomić serwer, że spodziewa się otrzymać dodatkowe pola w trailerze po ostatnim, zerowym rozmiarze | TE: trailers, [deflate](https://en.wikipedia.org/wiki/Deflate) |
 | User-Agent| Ciąg znaków agenta użytkownika. | User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:12.0) Gecko/20100101 Firefox/12.0 |
+| Cookie | Wartości wszystkich poprzednich ciasteczek które zostały ustawione przez serwer | Cookie: $Version=1; Skin=new; | 
 
 Przykład zapytań:
 ```HTTP
@@ -121,3 +122,30 @@ Struktura:
 | Wersja HTTP | = | Kod statusu | Opis kodu |
 | ------------- | ------------- | ------------- | ------------- |
 | HTTP/1.1 | = | 400  | Bad Request  |
+
+Wartości kodów wraz z opisem:
+1. 1xx - Informacyjny oznaczający że zapytanie zostało przyjęte i trwa jego przetwarzanie
+2. 2xx - Zapytanie zostało odebrane oraz wykonane
+3. 3xx - Przeniesienie informujące o przejściu na inną stronę celem dokończenia zapytania 
+4. 4xx - Błąd w  strukturze zapytania 
+5. 5xx - Błąd po stronie serwera 
+
+## Nagłówek
+Struktura bagłówka:
+| Nazwa nagłówka | Separator | Wartośc   |
+| ------------- | ------------- | ------------- |
+| Accept-Charset | :  | utf-8 |
+
+Opis poszczególnych nagłówków: 
+| Nazwa nagłówka | Opis | Przykład   |
+| ------------- | ------------- | ------------- |
+| Accept-Ranges | Akceptowalny zakres treści które obsługuje ten serwer | Accept-Ranges: bytes  |
+| Age | Wiek obiektu w cache'u proxy w sekundach | Age: 12 |
+| ETag | Identyfikator konkretnej wersji zasobu  | ETag: "737060cd8c284d8af7ad3082f209582d" |
+| Location | Używany podczas przekierowania  | Location: http://www.w3.org/pub/WWW/People.html ; Location: /pub/WWW/People.html |
+| Proxy-Authenticate | Żądanie uwierzytelnienia aby uzyskać dostęp do proxy | Proxy-Authenticate: Basic |
+| Retry-After | Jeśli serwer jest tymczasowo niedostępny, instruuje to klienta, aby spróbował ponownie później. Wartość może być określonym okresem czasu (w sekundach) lub datą HTTP | Retry-After: 120 ; Retry-After: Fri, 07 Nov 2014 23:59:59 GMT  |
+| Server | Nazwa serwera | Server: Apache/2.4.1 (Unix) |
+| Vary | Mówi dalszym proxy, jak dopasować przyszłe nagłówki żądania, aby zdecydować, czy zbuforowana odpowiedź może być użyta zamiast żądania nowej z serwera początkowego. | Vary: * ; Vary: Accept-Language |
+| WWW-Authenticate | Zawiera typ autoryzacji którą obsługuje serwer  | WWW-Authenticate: Basic |
+| Set-Cookie | Ustawienie ciasteczek | Set-Cookie: UserID=JohnDoe; Max-Age=3600; Version=1 |

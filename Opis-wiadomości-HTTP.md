@@ -53,8 +53,7 @@ Opis poszczególnych nagłówków:
 | Authorization | Dane uwierzytelniające | Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ== |
 | Expect | Oczekiwania, które muszą być spełnione przez serwer aby pomyślnie obsłużyć żadanie | Expect: 100-continue |
 | From | Adres e-mail użytkownika składającego żądanie  | From: user@example.com |
-| Host | Nazwa/Adres klienta(w przypadku klienta); Nazwa/Adres oraz port TCP na którym nasłuchuje serwer. Nagłówek obowiązkowy od HTTP/1.1. Jeśli żądanie jest generowane w HTTP/2, nagłówek nie musi być używany  |  Host: en.wikipedia.org:8080 ;
-Host: 172.16.3.20 |
+| Host | Nazwa/Adres klienta(w przypadku klienta); Nazwa/Adres oraz port TCP na którym nasłuchuje serwer. Nagłówek obowiązkowy od HTTP/1.1. Jeśli żądanie jest generowane w HTTP/2, nagłówek nie musi być używany  |  Host: en.wikipedia.org:8080 ; Host: 172.16.3.20 |
 | If-Match | Serwer wykona żądaną operacje tylko wtedy gdy przesłana encja jest identyczna z wartością na serwerze. Używana głównie dla PUT.  | If-Match: "737060cd8c284d8af7ad3082f209582d" |
 | If-Modified-Since | Pozwala na zwrócenie wartości 304 gdy zawartość nie została zmieniona | If-Modified-Since: Sat, 29 Oct 1994 19:43:31 GMT |
 | If-None-Match | Nagłówek If-None-Match HTTP sprawia, że żądanie jest warunkowe. Dla metod GET i HEAD serwer zwróci żądany zasób ze statusem 200 tylko wtedy, gdy nie będzie on miał ETagu odpowiadającego podanym wartościom. Dla pozostałych metod, żądanie zostanie przetworzone tylko wtedy, gdy ETag ewentualnie istniejącego zasobu nie będzie pasował do żadnej z podanych wartości. | If-None-Match: "737060cd8c284d8af7ad3082f209582d" |

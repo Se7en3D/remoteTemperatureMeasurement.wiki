@@ -1,12 +1,13 @@
 Strona zawierająca opis wiadomości przesyłanych pomiędzy urządzeniem a serwerem
 Spis treści
-* [Podstawowe informacje na temat wiadomości HTTP](#Podstawowe-informacje-na-temat-wiadomości-HTTP)
+* [Zapytanie](#Zapytanie)
   * [Linia startowa](#Linia-startowa)
   * [Nagłówek](#Nagłówek)
+* [Odpowiedź](#Odpowiedź)
 
-# Podstawowe informacje na temat wiadomości HTTP
+# Zapytanie
 
-Struktura wiadomości jest następująca
+Struktura zapytania jest następująca
 1. Linia startowa np. OPTIONS * HTTP/1.1 (na końcu znajduje się \r\n)
 2. 0 lub więcej pól nagłówka (Na końcu każdego nagłówka znajduje się \r\n)
 3. Wiersz zawierający jedynie pola \r\n
@@ -105,3 +106,11 @@ Connection: Keep-Alive
 <?xml version="1.0" encoding="utf-8"?>
 <string xmlns="http://clearforest.com/">string</string>
 ```
+
+## Odpowiedź
+
+Struktura odpowiedzi jest następująca
+1. Linia status
+2. 0 lub więcej pól nagłówka (Na końcu każdego nagłówka znajduje się \r\n).
+3. Wiersz zawierający jedynie pola \r\n
+4. Opcjonalnie treść komunikatu

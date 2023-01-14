@@ -4,6 +4,8 @@ Spis treści
   * [Linia startowa](#Linia-startowa)
   * [Nagłówek](#Nagłówek)
 * [Odpowiedź](#Odpowiedź)
+  * [Nagłówek odpowiedzi](#Nagłówek-odpowiedzi)
+  * [Linia statusu](#Linia-statusu)
 
 # Zapytanie
 
@@ -13,7 +15,7 @@ Struktura zapytania jest następująca
 3. Wiersz zawierający jedynie pola \r\n
 4. Opcjonalnie treść komunikatu
 
-## Linia startowa
+## Linia startowa 
 
 Struktura:
 | Metoda  | Ścieżka | Wersja protokołu |
@@ -130,7 +132,7 @@ Wartości kodów wraz z opisem:
 4. 4xx - Błąd w  strukturze zapytania 
 5. 5xx - Błąd po stronie serwera 
 
-## Nagłówek
+## Nagłówek odpowiedzi
 Struktura bagłówka:
 | Nazwa nagłówka | Separator | Wartośc   |
 | ------------- | ------------- | ------------- |
@@ -151,7 +153,7 @@ Opis poszczególnych nagłówków:
 | Set-Cookie | Ustawienie ciasteczek | Set-Cookie: UserID=JohnDoe; Max-Age=3600; Version=1 |
 
 Przykładowe odpowiedzi:
-``HTTP
+```HTTP
 HTTP/1.1 200 OK
 Date: Mon, 27 Jul 2009 12:28:53 GMT
 Server: Apache/2.2.14 (Win32)
@@ -165,9 +167,9 @@ Connection: Closed
 <h1>Hello, World!</h1>
 </body>
 </html>
-``
+```
 
-``HTTP
+```HTTP
 HTTP/1.1 404 Not Found
 Date: Sun, 18 Oct 2012 10:36:20 GMT
 Server: Apache/2.2.14 (Win32)
@@ -185,9 +187,9 @@ Content-Type: text/html; charset=iso-8859-1
    <p>The requested URL /t.html was not found on this server.</p>
 </body>
 </html>
-``
+```
 
-``HTTP
+```HTTP
 HTTP/1.1 400 Bad Request
 Date: Sun, 18 Oct 2012 10:36:20 GMT
 Server: Apache/2.2.14 (Win32)
@@ -206,4 +208,4 @@ Connection: Closed
    <p>The request line contained invalid characters following the protocol string.</p>
 </body>
 </html>
-``
+```

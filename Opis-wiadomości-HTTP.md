@@ -1,8 +1,8 @@
 Strona zawierająca opis wiadomości przesyłanych pomiędzy urządzeniem a serwerem
 Spis treści
-- [Podstawowe informacje na temat wiadomości HTTP](#Podstawowe-informacje-na-temat-wiadomości-HTTP)
->- [Linia startowa](#Linia-startowa)
->- [Nagłówek](#Nagłówek)
+* [Podstawowe informacje na temat wiadomości HTTP](#Podstawowe-informacje-na-temat-wiadomości-HTTP)
+  * [Linia startowa](#Linia-startowa)
+  * [Nagłówek](#Nagłówek)
 
 # Podstawowe informacje na temat wiadomości HTTP
 
